@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Secretly Yours 💌</title>
+<title>Secretly Yours 🖤</title>
 
 <style>
 * {
@@ -13,103 +13,174 @@
 
 body {
     margin: 0;
-    font-family: 'Georgia', serif;
-    background: linear-gradient(135deg, #ffe0ec, #fff5f8);
-    color: #7b2948;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+    background: radial-gradient(circle at top, #24133b, #090711 65%);
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, white, transparent),
+      radial-gradient(2px 2px at 70% 20%, #d9b3ff, transparent),
+      radial-gradient(2px 2px at 40% 80%, white, transparent),
+      radial-gradient(2px 2px at 90% 60%, #ffc4e1, transparent);
+    background-size: 180px 180px;
+    animation: sparkle 4s infinite alternate;
+}
+
+@keyframes sparkle {
+    from {opacity: .3;}
+    to {opacity: 1;}
+}
+
+.floating {
+    position: fixed;
+    bottom: -50px;
+    animation: floatUp 9s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {opacity: 1;}
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
 }
 
 .container {
-    width: 100%;
+    position: relative;
+    z-index: 2;
+    width: 90%;
     max-width: 430px;
-    background: white;
+    margin: 70px auto;
     padding: 30px 22px;
+    border: 1px solid #67417f;
     border-radius: 25px;
-    text-align: center;
-    box-shadow: 0 10px 40px rgba(255, 105, 150, 0.2);
-}
-
-.logo {
-    font-size: 40px;
+    background: rgba(20, 13, 32, .88);
+    box-shadow: 0 0 35px #8b42b966;
 }
 
 h1 {
-    color: #d63384;
+    color: #e7b8ff;
     font-size: 32px;
+    text-shadow: 0 0 15px #c77dff;
 }
 
 .subtitle {
-    color: #a05a76;
+    color: #c8b4d8;
+    line-height: 1.6;
 }
 
 input, textarea {
     width: 100%;
-    padding: 13px;
+    padding: 14px;
     margin: 10px 0;
-    border: 1px solid #f3c4d5;
     border-radius: 12px;
+    border: 1px solid #704c8a;
+    background: #171020;
+    color: white;
     font-size: 15px;
-    outline: none;
 }
 
 textarea {
     height: 110px;
-    resize: none;
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a995b5;
 }
 
 button {
-    background: #e75480;
-    color: white;
-    border: none;
-    padding: 14px 20px;
-    border-radius: 30px;
-    font-size: 16px;
     width: 100%;
-    margin-top: 10px;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    background: linear-gradient(90deg, #8738b5, #d35caa);
     cursor: pointer;
+    box-shadow: 0 0 18px #b44cdb66;
+    transition: .3s;
 }
 
 button:hover {
-    background: #cc3970;
-}
-
-#photoPreview {
-    max-width: 100%;
-    max-height: 250px;
-    border-radius: 15px;
-    margin-top: 10px;
-    display: none;
+    transform: scale(1.04);
+    box-shadow: 0 0 25px #d35caa;
 }
 
 #surprisePage {
     display: none;
 }
 
-.message {
-    font-size: 20px;
+.envelope {
+    font-size: 95px;
+    margin: 30px 0;
+    cursor: pointer;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+}
+
+#letter {
+    display: none;
+    padding: 22px;
+    margin-top: 20px;
+    background: #21172c;
+    border: 1px solid #bd7ae1;
+    border-radius: 20px;
+    animation: reveal 1s ease;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#letter h2 {
+    color: #f0b6ff;
+}
+
+#letter p {
+    color: #f5dcef;
     line-height: 1.8;
     white-space: pre-wrap;
 }
 
-.heart {
-    font-size: 35px;
-    animation: beat 1s infinite;
+#displayPhoto {
+    display: none;
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 15px;
 }
 
-@keyframes beat {
-    50% {
-        transform: scale(1.2);
-    }
-}
-
-.footer {
+.small {
+    color: #a995b5;
     font-size: 12px;
-    color: #bb7995;
-    margin-top: 20px;
+    margin-top: 25px;
 }
 
 </style>
@@ -117,59 +188,83 @@ button:hover {
 
 <body>
 
+<div class="stars"></div>
+
 <div class="container">
 
 <div id="createPage">
 
-<div class="logo">💌</div>
+<div style="font-size:45px">🌙 🦋</div>
 
 <h1>Secretly Yours</h1>
 
 <p class="subtitle">
-Create a little surprise for someone special.
+A little corner of the universe,<br>
+made for someone special. 🖤
 </p>
 
-<input type="text" id="recipient" placeholder="Their name 💗">
+<input id="name" placeholder="Their name ✨">
 
-<input type="text" id="title" placeholder="Surprise title">
+<input id="title" placeholder="Give your surprise a title 💌">
 
-<textarea id="message" placeholder="Write your secret message here..."></textarea>
+<textarea id="message"
+placeholder="Write something from your heart..."></textarea>
 
-<label>
-Upload a memory 📸
-</label>
+<label>📸 Add a special memory</label>
 
 <input type="file" id="photo" accept="image/*">
 
-<img id="photoPreview">
-
 <button onclick="createSurprise()">
-Create Surprise ✨
+Create Your Surprise 🎁
 </button>
 
-<div class="footer">
-Made with love 💕
-</div>
+<p class="small">
+Made with a little magic & lots of love ♡
+</p>
 
 </div>
 
 <div id="surprisePage">
 
-<div class="heart">💖</div>
+<div style="font-size:40px">🌌 🖤</div>
 
-<h1 id="displayTitle"></h1>
+<h1>A Secret For You</h1>
 
-<p id="displayName"></p>
+<p id="greeting" class="subtitle"></p>
 
-<img id="displayPhoto" style="max-width:100%;border-radius:15px;">
+<p>Someone has something special for you...</p>
 
-<p class="message" id="displayMessage"></p>
+<div class="envelope" onclick="openLetter()">
+💌
+</div>
 
-<button onclick="showHearts()">Send Love 💗</button>
+<p style="color:#d8a9ed">
+Tap the letter to open it ♡
+</p>
 
-<p id="hearts"></p>
+<div id="letter">
 
-<button onclick="location.reload()">Create Another Surprise</button>
+<h2 id="displayTitle"></h2>
+
+<img id="displayPhoto">
+
+<p id="displayMessage"></p>
+
+<div style="font-size:30px">
+🦋 💗 🌙
+</div>
+
+<h3 style="color:#e7b8ff">
+Secretly Yours ♡
+</h3>
+
+</div>
+
+<button onclick="sendLove()">
+Send Some Love 💗
+</button>
+
+<p id="love"></p>
 
 </div>
 
@@ -177,60 +272,100 @@ Made with love 💕
 
 <script>
 
-let uploadedPhoto = "";
+let savedPhoto = "";
 
-document.getElementById("photo").addEventListener("change", function(event) {
+const emojis = ["💗", "✨", "🦋", "🌙", "💜", "♡"];
 
-    const file = event.target.files[0];
+function createFloating() {
 
-    if (file) {
-        const reader = new FileReader();
+    const el = document.createElement("div");
+    el.className = "floating";
 
-        reader.onload = function(e) {
-            uploadedPhoto = e.target.result;
+    el.innerText =
+      emojis[Math.floor(Math.random() * emojis.length)];
 
-            const preview = document.getElementById("photoPreview");
-            preview.src = uploadedPhoto;
-            preview.style.display = "block";
-        };
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (15 + Math.random() * 20) + "px";
+    el.style.animationDuration = (6 + Math.random() * 6) + "s";
 
-        reader.readAsDataURL(file);
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 12000);
+}
+
+setInterval(createFloating, 600);
+
+document.getElementById("photo").addEventListener("change", function(e) {
+
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Please choose a photo under 2 MB.");
+        e.target.value = "";
+        return;
     }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        savedPhoto = event.target.result;
+    };
+
+    reader.readAsDataURL(file);
 
 });
 
 function createSurprise() {
 
-    const recipient = document.getElementById("recipient").value;
-    const title = document.getElementById("title").value;
-    const message = document.getElementById("message").value;
+    const name = document.getElementById("name").value.trim();
+    const title = document.getElementById("title").value.trim();
+    const message = document.getElementById("message").value.trim();
 
-    if (!recipient || !message) {
-        alert("Please enter their name and your message 💌");
+    if (!name || !message) {
+        alert("Please enter a name and a message 💗");
         return;
     }
 
     document.getElementById("createPage").style.display = "none";
     document.getElementById("surprisePage").style.display = "block";
 
-    document.getElementById("displayTitle").innerText =
-        title || "A Little Surprise";
+    document.getElementById("greeting").innerText =
+        "Hey " + name + " ♡";
 
-    document.getElementById("displayName").innerText =
-        "For " + recipient + " 💗";
+    document.getElementById("displayTitle").innerText =
+        title || "A Little Secret";
 
     document.getElementById("displayMessage").innerText =
         message;
 
-    if (uploadedPhoto) {
-        document.getElementById("displayPhoto").src = uploadedPhoto;
+    if (savedPhoto) {
+        document.getElementById("displayPhoto").src = savedPhoto;
+        document.getElementById("displayPhoto").style.display = "block";
     }
 
 }
 
-function showHearts() {
-    document.getElementById("hearts").innerText =
-        "💕 💖 💗 💓 💞 💘 💝 💕";
+function openLetter() {
+
+    document.getElementById("letter").style.display = "block";
+
+    for(let i = 0; i < 15; i++) {
+        setTimeout(createFloating, i * 100);
+    }
+
+}
+
+function sendLove() {
+
+    document.getElementById("love").innerText =
+        "You are loved more than words can say! 💗✨🦋";
+
+    for(let i = 0; i < 20; i++) {
+        setTimeout(createFloating, i * 100);
+    }
+
 }
 
 </script>
