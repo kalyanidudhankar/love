@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Secretly Yours 💌</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffe0ec, #fff5f8);
+    color: #7b2948;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 30px 22px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(255, 105, 150, 0.2);
+}
+
+.logo {
+    font-size: 40px;
+}
+
+h1 {
+    color: #d63384;
+    font-size: 32px;
+}
+
+.subtitle {
+    color: #a05a76;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #f3c4d5;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+}
+
+textarea {
+    height: 110px;
+    resize: none;
+}
+
+button {
+    background: #e75480;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 30px;
+    font-size: 16px;
+    width: 100%;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #cc3970;
+}
+
+#photoPreview {
+    max-width: 100%;
+    max-height: 250px;
+    border-radius: 15px;
+    margin-top: 10px;
+    display: none;
+}
+
+#surprisePage {
+    display: none;
+}
+
+.message {
+    font-size: 20px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.heart {
+    font-size: 35px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.footer {
+    font-size: 12px;
+    color: #bb7995;
+    margin-top: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="createPage">
+
+<div class="logo">💌</div>
+
+<h1>Secretly Yours</h1>
+
+<p class="subtitle">
+Create a little surprise for someone special.
+</p>
+
+<input type="text" id="recipient" placeholder="Their name 💗">
+
+<input type="text" id="title" placeholder="Surprise title">
+
+<textarea id="message" placeholder="Write your secret message here..."></textarea>
+
+<label>
+Upload a memory 📸
+</label>
+
+<input type="file" id="photo" accept="image/*">
+
+<img id="photoPreview">
+
+<button onclick="createSurprise()">
+Create Surprise ✨
+</button>
+
+<div class="footer">
+Made with love 💕
+</div>
+
+</div>
+
+<div id="surprisePage">
+
+<div class="heart">💖</div>
+
+<h1 id="displayTitle"></h1>
+
+<p id="displayName"></p>
+
+<img id="displayPhoto" style="max-width:100%;border-radius:15px;">
+
+<p class="message" id="displayMessage"></p>
+
+<button onclick="showHearts()">Send Love 💗</button>
+
+<p id="hearts"></p>
+
+<button onclick="location.reload()">Create Another Surprise</button>
+
+</div>
+
+</div>
+
+<script>
+
+let uploadedPhoto = "";
+
+document.getElementById("photo").addEventListener("change", function(event) {
+
+    const file = event.target.files[0];
+
+    if (file) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            uploadedPhoto = e.target.result;
+
+            const preview = document.getElementById("photoPreview");
+            preview.src = uploadedPhoto;
+            preview.style.display = "block";
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+});
+
+function createSurprise() {
+
+    const recipient = document.getElementById("recipient").value;
+    const title = document.getElementById("title").value;
+    const message = document.getElementById("message").value;
+
+    if (!recipient || !message) {
+        alert("Please enter their name and your message 💌");
+        return;
+    }
+
+    document.getElementById("createPage").style.display = "none";
+    document.getElementById("surprisePage").style.display = "block";
+
+    document.getElementById("displayTitle").innerText =
+        title || "A Little Surprise";
+
+    document.getElementById("displayName").innerText =
+        "For " + recipient + " 💗";
+
+    document.getElementById("displayMessage").innerText =
+        message;
+
+    if (uploadedPhoto) {
+        document.getElementById("displayPhoto").src = uploadedPhoto;
+    }
+
+}
+
+function showHearts() {
+    document.getElementById("hearts").innerText =
+        "💕 💖 💗 💓 💞 💘 💝 💕";
+}
+
+</script>
+
+</body>
+</html>
