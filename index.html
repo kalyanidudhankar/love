@@ -4,183 +4,261 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Secretly Yours 🖤</title>
+<title>Happy Birthday Abhii ❤️</title>
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: radial-gradient(circle at top, #24133b, #090711 65%);
-    color: white;
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
     font-family: Georgia, serif;
-    text-align: center;
-    overflow-x: hidden;
 }
 
-.stars {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      radial-gradient(2px 2px at 20% 30%, white, transparent),
-      radial-gradient(2px 2px at 70% 20%, #d9b3ff, transparent),
-      radial-gradient(2px 2px at 40% 80%, white, transparent),
-      radial-gradient(2px 2px at 90% 60%, #ffc4e1, transparent);
-    background-size: 180px 180px;
-    animation: sparkle 4s infinite alternate;
-}
-
-@keyframes sparkle {
-    from {opacity: .3;}
-    to {opacity: 1;}
-}
-
-.floating {
-    position: fixed;
-    bottom: -50px;
-    animation: floatUp 9s linear infinite;
-    pointer-events: none;
-    z-index: 0;
-}
-
-@keyframes floatUp {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-    20% {opacity: 1;}
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-.container {
+.garden {
     position: relative;
-    z-index: 2;
-    width: 90%;
-    max-width: 430px;
-    margin: 70px auto;
-    padding: 30px 22px;
-    border: 1px solid #67417f;
-    border-radius: 25px;
-    background: rgba(20, 13, 32, .88);
-    box-shadow: 0 0 35px #8b42b966;
-}
-
-h1 {
-    color: #e7b8ff;
-    font-size: 32px;
-    text-shadow: 0 0 15px #c77dff;
-}
-
-.subtitle {
-    color: #c8b4d8;
-    line-height: 1.6;
-}
-
-input, textarea {
     width: 100%;
-    padding: 14px;
-    margin: 10px 0;
-    border-radius: 12px;
-    border: 1px solid #704c8a;
-    background: #171020;
-    color: white;
-    font-size: 15px;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse at 50% 45%,
+        #17091c 0%,
+        #07030b 48%,
+        #000 100%
+    );
 }
 
-textarea {
-    height: 110px;
-    resize: vertical;
-}
+/* Birthday Message */
 
-input::placeholder,
-textarea::placeholder {
-    color: #a995b5;
-}
-
-button {
+.birthday {
+    position: absolute;
+    top: 20%;
+    left: 0;
     width: 100%;
-    padding: 14px;
-    margin-top: 12px;
-    border: none;
-    border-radius: 30px;
-    color: white;
-    font-size: 16px;
-    background: linear-gradient(90deg, #8738b5, #d35caa);
-    cursor: pointer;
-    box-shadow: 0 0 18px #b44cdb66;
-    transition: .3s;
+    text-align: center;
+    z-index: 5;
+    opacity: 0;
+    transform: translateY(24px);
+    padding: 0 12px;
+    pointer-events: none;
 }
 
-button:hover {
-    transform: scale(1.04);
-    box-shadow: 0 0 25px #d35caa;
+.birthday.show {
+    animation: titleIn 2.5s ease forwards;
 }
 
-#surprisePage {
-    display: none;
+.birthday h1 {
+    font-size: clamp(25px, 7vw, 54px);
+    letter-spacing: 3px;
+    color: #ffc0df;
+    text-shadow:
+        0 0 10px #ff1493,
+        0 0 25px #ff1493,
+        0 0 48px #ff69b4;
+
+    animation: glow 2s ease-in-out infinite alternate;
 }
 
-.envelope {
-    font-size: 95px;
-    margin: 30px 0;
-    cursor: pointer;
-    animation: bounce 2s infinite;
+.birthday p {
+    margin-top: 13px;
+    font-size: clamp(19px, 4vw, 29px);
+    letter-spacing: 5px;
+    color: #fff;
+    text-shadow:
+        0 0 12px #ff69b4,
+        0 0 25px #ff1493;
 }
 
-@keyframes bounce {
-    0%, 100% {transform: translateY(0);}
-    50% {transform: translateY(-15px);}
-}
-
-#letter {
-    display: none;
-    padding: 22px;
-    margin-top: 20px;
-    background: #21172c;
-    border: 1px solid #bd7ae1;
-    border-radius: 20px;
-    animation: reveal 1s ease;
-}
-
-@keyframes reveal {
-    from {
-        opacity: 0;
-        transform: translateY(30px) scale(.8);
-    }
+@keyframes titleIn {
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
-#letter h2 {
-    color: #f0b6ff;
+@keyframes glow {
+    to {
+        text-shadow:
+            0 0 18px #ff1493,
+            0 0 38px #ff69b4,
+            0 0 60px #ff1493;
+    }
 }
 
-#letter p {
-    color: #f5dcef;
-    line-height: 1.8;
-    white-space: pre-wrap;
-}
+/* Ground */
 
-#displayPhoto {
-    display: none;
+.ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
     width: 100%;
-    border-radius: 15px;
-    margin-top: 15px;
+    height: 5px;
+    background: #08752e;
+    box-shadow: 0 0 20px #0c8c35;
 }
 
-.small {
-    color: #a995b5;
-    font-size: 12px;
-    margin-top: 25px;
+/* Flowers */
+
+.flower {
+    position: absolute;
+    bottom: 0;
+    width: 4px;
+    transform-origin: bottom center;
+    animation: appear .4s ease both;
+}
+
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    height: var(--height);
+    border-radius: 8px;
+
+    background: linear-gradient(
+        #8aff9d,
+        #08752e
+    );
+
+    transform: scaleY(0);
+    transform-origin: bottom;
+
+    animation: stemUp 2.8s ease-out forwards;
+}
+
+.bloom {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--height) - 3px);
+    width: 0;
+    height: 0;
+
+    transform: scale(0);
+
+    animation: open 1.1s ease-out 1.8s forwards;
+}
+
+.petal {
+    position: absolute;
+    width: var(--petal);
+    height: var(--petal);
+    left: 0;
+    top: 0;
+
+    background: var(--color);
+    border-radius: 5px 5px 3px 3px;
+
+    transform-origin: center;
+
+    filter: drop-shadow(
+        0 0 5px var(--color)
+    );
+}
+
+.petal::before,
+.petal::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.petal::before {
+    top: -50%;
+    left: 0;
+}
+
+.petal::after {
+    left: 50%;
+    top: 0;
+}
+
+.petalWrap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+}
+
+.petalWrap .petal {
+    transform: translate(-50%, -75%) rotate(-45deg);
+}
+
+.flowerCenter {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+    background: #ffe779;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 3;
+
+    box-shadow: 0 0 12px #ffd83d;
+}
+
+@keyframes stemUp {
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes open {
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Stars */
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+    background: #fff;
+
+    box-shadow: 0 0 9px #fff;
+
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .15;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+    }
 }
 
 </style>
@@ -188,183 +266,154 @@ button:hover {
 
 <body>
 
-<div class="stars"></div>
+<div class="garden" id="garden">
 
-<div class="container">
+    <div class="birthday" id="birthday">
 
-<div id="createPage">
+        <h1>HAPPY BIRTHDAY</h1>
 
-<div style="font-size:45px">🌙 🦋</div>
+        <p>❤️ ABHII ❤️</p>
 
-<h1>Secretly Yours</h1>
+    </div>
 
-<p class="subtitle">
-A little corner of the universe,<br>
-made for someone special. 🖤
-</p>
-
-<input id="name" placeholder="Their name ✨">
-
-<input id="title" placeholder="Give your surprise a title 💌">
-
-<textarea id="message"
-placeholder="Write something from your heart..."></textarea>
-
-<label>📸 Add a special memory</label>
-
-<input type="file" id="photo" accept="image/*">
-
-<button onclick="createSurprise()">
-Create Your Surprise 🎁
-</button>
-
-<p class="small">
-Made with a little magic & lots of love ♡
-</p>
-
-</div>
-
-<div id="surprisePage">
-
-<div style="font-size:40px">🌌 🖤</div>
-
-<h1>A Secret For You</h1>
-
-<p id="greeting" class="subtitle"></p>
-
-<p>Someone has something special for you...</p>
-
-<div class="envelope" onclick="openLetter()">
-💌
-</div>
-
-<p style="color:#d8a9ed">
-Tap the letter to open it ♡
-</p>
-
-<div id="letter">
-
-<h2 id="displayTitle"></h2>
-
-<img id="displayPhoto">
-
-<p id="displayMessage"></p>
-
-<div style="font-size:30px">
-🦋 💗 🌙
-</div>
-
-<h3 style="color:#e7b8ff">
-Secretly Yours ♡
-</h3>
-
-</div>
-
-<button onclick="sendLove()">
-Send Some Love 💗
-</button>
-
-<p id="love"></p>
-
-</div>
+    <div class="ground"></div>
 
 </div>
 
 <script>
 
-let savedPhoto = "";
+const garden = document.getElementById("garden");
 
-const emojis = ["💗", "✨", "🦋", "🌙", "💜", "♡"];
+const birthday = document.getElementById("birthday");
 
-function createFloating() {
+const colors = [
+    "#ff4da6",
+    "#ff1744",
+    "#ff69b4",
+    "#c77dff",
+    "#ff80ab",
+    "#ff5252",
+    "#f72585",
+    "#e0aaff",
+    "#ff9fba"
+];
 
-    const el = document.createElement("div");
-    el.className = "floating";
+function makeFlower() {
 
-    el.innerText =
-      emojis[Math.floor(Math.random() * emojis.length)];
+    const flower = document.createElement("div");
 
-    el.style.left = Math.random() * 100 + "vw";
-    el.style.fontSize = (15 + Math.random() * 20) + "px";
-    el.style.animationDuration = (6 + Math.random() * 6) + "s";
+    flower.className = "flower";
 
-    document.body.appendChild(el);
+    const height = 65 + Math.random() * 125;
 
-    setTimeout(() => el.remove(), 12000);
+    const size = 8 + Math.random() * 5;
+
+    const color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    flower.style.left =
+        (2 + Math.random() * 96) + "%";
+
+    flower.style.setProperty(
+        "--height", height + "px"
+    );
+
+    flower.style.setProperty(
+        "--petal", size + "px"
+    );
+
+    flower.style.setProperty(
+        "--color", color
+    );
+
+    const stem = document.createElement("div");
+
+    stem.className = "stem";
+
+    const bloom = document.createElement("div");
+
+    bloom.className = "bloom";
+
+    // Heart shaped petals
+
+    for (let i = 0; i < 6; i++) {
+
+        const wrap = document.createElement("div");
+
+        wrap.className = "petalWrap";
+
+        wrap.style.transform =
+            `rotate(${i * 60}deg)`;
+
+        const petal = document.createElement("div");
+
+        petal.className = "petal";
+
+        wrap.appendChild(petal);
+
+        bloom.appendChild(wrap);
+    }
+
+    const center = document.createElement("div");
+
+    center.className = "flowerCenter";
+
+    bloom.appendChild(center);
+
+    flower.append(stem, bloom);
+
+    garden.appendChild(flower);
 }
 
-setInterval(createFloating, 600);
 
-document.getElementById("photo").addEventListener("change", function(e) {
+// Grow flowers one by one
 
-    const file = e.target.files[0];
+let count = 0;
 
-    if (!file) return;
+const totalFlowers = 65;
 
-    if (file.size > 2 * 1024 * 1024) {
-        alert("Please choose a photo under 2 MB.");
-        e.target.value = "";
-        return;
+const timer = setInterval(() => {
+
+    makeFlower();
+
+    count++;
+
+    if (count >= totalFlowers) {
+
+        clearInterval(timer);
+
+        // Wait for all flowers to grow completely
+
+        setTimeout(() => {
+
+            birthday.classList.add("show");
+
+        }, 3100);
+
     }
 
-    const reader = new FileReader();
+}, 320);
 
-    reader.onload = function(event) {
-        savedPhoto = event.target.result;
-    };
 
-    reader.readAsDataURL(file);
+// Magical stars
 
-});
+for (let i = 0; i < 45; i++) {
 
-function createSurprise() {
+    const star = document.createElement("div");
 
-    const name = document.getElementById("name").value.trim();
-    const title = document.getElementById("title").value.trim();
-    const message = document.getElementById("message").value.trim();
+    star.className = "star";
 
-    if (!name || !message) {
-        alert("Please enter a name and a message 💗");
-        return;
-    }
+    star.style.left =
+        Math.random() * 100 + "%";
 
-    document.getElementById("createPage").style.display = "none";
-    document.getElementById("surprisePage").style.display = "block";
+    star.style.top =
+        Math.random() * 75 + "%";
 
-    document.getElementById("greeting").innerText =
-        "Hey " + name + " ♡";
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
 
-    document.getElementById("displayTitle").innerText =
-        title || "A Little Secret";
-
-    document.getElementById("displayMessage").innerText =
-        message;
-
-    if (savedPhoto) {
-        document.getElementById("displayPhoto").src = savedPhoto;
-        document.getElementById("displayPhoto").style.display = "block";
-    }
-
-}
-
-function openLetter() {
-
-    document.getElementById("letter").style.display = "block";
-
-    for(let i = 0; i < 15; i++) {
-        setTimeout(createFloating, i * 100);
-    }
-
-}
-
-function sendLove() {
-
-    document.getElementById("love").innerText =
-        "You are loved more than words can say! 💗✨🦋";
-
-    for(let i = 0; i < 20; i++) {
-        setTimeout(createFloating, i * 100);
-    }
+    garden.appendChild(star);
 
 }
 
